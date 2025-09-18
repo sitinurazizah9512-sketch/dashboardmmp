@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #000080;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    header img.logo {
+      width: 80px;
+      height: 70px;
+      margin-right: 10px;
+    }
+    header .title {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    header .subtitle {
+      font-size: 12px;
+      color: #555;
+    }
+    .menu-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 40px 20px;
+      gap: 20px;
+      flex: 1;
+    }
+    .menu-item {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      width: 150px;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: #000080;
+    }
+    .menu-item:hover {
+      transform: scale(1.05);
+    }
+    .menu-item svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 10px;
+    }
+    footer {
+      background: #fff;
+      padding: 10px;
+      box-shadow: 0 -1px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-around;
+    }
+    footer .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      color: #000080;
+      text-decoration: none;
+    }
+    footer .nav-item svg {
+      width: 22px;
+      height: 22px;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="mmp.png" alt="Logo Perusahaan">
+    <div>
+      <div class="title">PT. Mega Marine Pride</div>
+      <div class="subtitle">Report Menu Dashboard IT 2025</div>
+    </div>
+  </header>
+
+  <div class="menu-container" id="menu"></div>
+
+  <footer>
+    <!-- Tombol Home -->
+    <a href="menu_dashboard_v2.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      Home
+    </a>
+
+    <!-- Tombol Exit -->
+    <a href="#" class="nav-item" onclick="logout()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m16 17 5-5-5-5"/>
+        <path d="M21 12H9"/>
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      </svg>
+      Exit
+    </a>
+  </footer>
+
+  <script>
+    // Fungsi tombol Exit
+    function logout() {
+      alert("Anda sudah keluar");
+      // window.location.href = "about:blank"; // bisa aktifkan kalau mau redirect ke halaman lain
+    }
+
+    // CONFIG: ganti link Google Sheets kamu di sini
+    const MENU_ITEMS = [
+      { title: "Report All Biaya IT 2025", link: "https://docs.google.com/spreadsheets/your_link_1", icon: `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='20' x2='12' y2='10'></line><line x1='18' y1='20' x2='18' y2='4'></line><line x1='6' y1='20' x2='6' y2='16'></line></svg>` },
+      { title: "Dashboard Pembelian Barang IT 2025", link: "https://docs.google.com/spreadsheets/d/1yflzm13v9-7UH3B6oqcvLSCPPIT23kC_AyBBytrZO4w/edit?gid=1354457332#gid=1354457332", icon: `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'></path><polyline points='7 10 12 15 17 10'></polyline><line x1='12' y1='15' x2='12' y2='3'></line></svg>` },
+      { title: "Dashboard Pemakaian Toner dan Counter Mesin Fotocopy", link: "https://docs.google.com/spreadsheets/d/1zfa_tbmbtG-JbQACMMzko1pykWG9J0DYYb8UjhPuuEc/edit?gid=490926575#gid=490926575", icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer-icon lucide-printer"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>` },
+      { title: "Maintenance IT", link: "https://docs.google.com/spreadsheets/d/1yflzm13v9-7UH3B6oqcvLSCPPIT23kC_AyBBytrZO4w/edit?gid=102223898#gid=102223898", icon: `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='3'></circle><path d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'></path></svg>` }
+    ];
+
+    const menuContainer = document.getElementById('menu');
+    MENU_ITEMS.forEach(item => {
+      const div = document.createElement('a');
+      div.className = 'menu-item';
+      div.href = item.link;
+      div.target = '_blank';
+      div.innerHTML = item.icon + `<div>${item.title}</div>`;
+      menuContainer.appendChild(div);
+    });
+  </script>
+</body>
+</html>
